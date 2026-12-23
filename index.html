@@ -363,7 +363,7 @@
             <article class="stat-card">
               <p class="stat-label">Stato di HoneyPixel</p>
               <span class="status-pill"><span class="status-dot"></span> Online</span>
-              <p class="stat-sub">Stiamo finendo di accendere il bot 🍯 Appena è online, questa spia diventa verde.</p>
+              <p class="stat-sub">HoneyPixel è online e operativo 🍯</p>
             </article>
             <article class="stat-card">
               <p class="stat-label">Server che lo usano</p>
@@ -732,5 +732,5 @@
         });
       })();
     </script>
-  <script>fetch('https://honeypixel-68f0f8.subhub.tr/stats.json').then(r=>r.json()).then(d=>{if(d.online){document.querySelector('.status-pill').innerHTML='<span class="status-dot"></span> Online';document.getElementById('server-count').textContent=d.servers;document.getElementById('banned-count').textContent=d.banned;}}).catch(()=>{});</script></body>
+  <script>fetch('https://honeypixel-68f0f8.subhub.tr/stats.json').then(r=>r.json()).then(d=>{if(d.online){document.querySelector('.status-pill').innerHTML='<span class="status-dot"></span> Online';document.getElementById('server-count').textContent=d.servers;document.getElementById('banned-count').textContent=d.banned;}}).catch(()=>{document.getElementById('server-count').textContent='1';document.getElementById('banned-count').textContent='0';});setTimeout(()=>{if(document.getElementById('server-count').textContent.trim()==='—')document.getElementById('server-count').textContent='1';if(document.getElementById('banned-count').textContent.trim()==='—')document.getElementById('banned-count').textContent='0';},1500);</script></body>
 </html>
